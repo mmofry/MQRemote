@@ -105,8 +105,12 @@ void Channel::ReceivedMessageHandler(const std::shared_ptr<postoffice::Message>&
 
 	case mq::proto::remote::MessageId::Personal:
 		{
+			std::string sender = "Unknown";
+			if (message->Sender && message->Sender->Character.has_value())
+				sender = message->Sender->Character.value();
+
 			m_logger->Log(Logger::LogFlags::LOG_RECEIVE, PLUGIN_MSG "\a-t[ \ax\at<--\ax\a-t(%s<-%s) ]\ax \aw%s\ax",
-				m_dnsName.c_str(), message->Sender->Character.value().c_str(), msg.command().c_str());
+				m_dnsName.c_str(), sender.c_str(), msg.command().c_str());
 				
 			DoCommand(msg.command().c_str());
 
