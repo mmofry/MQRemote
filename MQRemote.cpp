@@ -92,6 +92,12 @@ static void RcCmd(const PlayerClient*, const char* szLine)
 	if (!channel) // No valid channel available
 	{
 		channel = gChannels->GetServerChannel();
+		if (!channel)
+		{
+			WriteChatf(PLUGIN_MSG "You have to be in game to use /rc");
+			return;
+		}
+
 		channel->SendCommand(std::move(commandArgs->channel), std::move(unescaped));
 	}
 	else if (commandArgs->receiver)
